@@ -1,0 +1,22 @@
+.DS_Store
+.vscode/
+.idea/
+
+# Env files (keep *.example committed)
+**/.env.local
+**/.env.*.local
+
+# Node / Vite
+**/node_modules/
+**/dist/
+**/.vite/
+**/npm-debug.log*
+**/yarn-error.log*
+
+# Symfony / PHP
+server/vendor/
+server/var/
+server/public/build/
+
+# Backups
+server/vendor_bak/

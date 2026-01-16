@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Facture {{ order.reference }}</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; color: #1f2933; font-size: 12px; }
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+    .brand { font-size: 20px; font-weight: bold; }
+    .muted { color: #667085; }
+    .card { border: 1px solid #e5e7eb; padding: 12px; border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { text-align: left; padding: 8px; border-bottom: 1px solid #e5e7eb; }
+    th { background: #f9fafb; font-weight: 600; }
+    .totals { margin-top: 12px; }
+    .totals-row { display: flex; justify-content: space-between; padding: 6px 0; }
+    .total { font-weight: 700; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="brand">BGrowth</div>
+    <div class="muted">
+      Facture {{ order.reference }}<br />
+      {{ order.created_at|date('d/m/Y H:i') }}
+    </div>
+  </div>
+
+  <div class="card">
+    <strong>Client</strong><br />
+    {{ customer.name }}<br />
+    {{ customer.email }}
+  </div>
+
+  <div class="card" style="margin-top: 16px;">
+    <strong>Adresse de livraison</strong><br />
+    {% for line in shipping_address %}
+      {{ line }}<br />
+    {% endfor %}
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Produit</th>
+        <th>Quantité</th>
+        <th>Prix unitaire</th>
+        <th>Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in items %}
+        <tr>
+          <td>{{ item.name }}</td>
+          <td>{{ item.quantity }}</td>
+          <td>{{ item.price_unit|number_format(2, ',', ' ') }} €</td>
+          <td>{{ item.total|number_format(2, ',', ' ') }} €</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <div class="totals">
+    <div class="totals-row">
+      <span>Sous-total</span>
+      <span>{{ totals.subtotal|number_format(2, ',', ' ') }} €</span>
+    </div>
+    <div class="totals-row">
+      <span>Livraison</span>
+      <span>{{ totals.shipping|number_format(2, ',', ' ') }} €</span>
+    </div>
+    <div class="totals-row total">
+      <span>Total</span>
+      <span>{{ totals.total|number_format(2, ',', ' ') }} €</span>
+    </div>
+  </div>
+</body>
+</html>
